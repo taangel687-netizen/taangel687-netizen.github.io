@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Semana 12 - Formularios, administración y sesiones en Django | Angel Tocas
+    </title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../semanas-backend.css" />
+  </head>
+  <body class="week-body">
+    <!-- Navegación de Regreso -->
+    <nav class="week-nav">
+      <a href="../index.html" class="back-link">
+        <svg
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          />
+        </svg>
+        Volver al Portafolio
+      </a>
+    </nav>
+
+    <!-- Hero de la Semana -->
+    <header class="week-hero">
+      <div class="week-hero-content">
+        <div class="week-badge">
+          <span class="badge-icon">💻</span>
+          <span>Django · Formularios y permisos</span>
+        </div>
+        <h1 class="week-title">
+          Semana 12
+          <span class="gradient-text"
+            >Formularios, administración y sesiones en Django</span
+          >
+        </h1>
+        <p class="week-meta">
+          <span class="meta-item">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path
+                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
+              />
+            </svg>
+            Desarrollo de Aplicaciones Web — UNCP
+          </span>
+          <span class="meta-divider">•</span>
+          <span class="meta-item">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Semana 12
+          </span>
+        </p>
+      </div>
+    </header>
+
+    <main class="week-container">
+      <section id="teoria" class="content-section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <h2>Sesión Teórica</h2>
+        </div>
+        <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
+        <p class="topic-intro">Fuente: Sílabo IS093A · Semana 12</p>
+        <article class="topic-card">
+          <h3>Formularios y validación</h3>
+          <p class="topic-intro">Form define campos para entradas que no necesitan corresponder a un modelo. ModelForm genera campos a partir del modelo. La validación comprueba formatos y reglas entre campos antes de acceder a los datos limpios y guardar.</p>
+        </article>
+        <article class="topic-card">
+          <h3>Django Admin</h3>
+          <p class="topic-intro">Al registrar un modelo se obtiene una interfaz para administrarlo. ModelAdmin permite elegir columnas, agregar filtros y búsqueda, mostrar campos calculados y definir acciones sobre registros seleccionados.</p>
+        </article>
+        <article class="topic-card">
+          <h3>Middleware, sesiones y permisos</h3>
+          <p class="topic-intro">El middleware interviene durante el procesamiento de peticiones y respuestas. La sesión conserva el estado de un visitante y la autenticación identifica su cuenta. Los permisos y las reglas del recurso determinan qué operaciones puede realizar.</p>
+        </article>
+      </section>
+
+      <section id="practica" class="content-section">
+        <div class="section-header">
+          <span class="section-number">02</span>
+          <h2>Sesión Práctica</h2>
+        </div>
+        <p class="docente-tag">Mg. Miguel Aguilar Coronación</p>
+        <article class="topic-card">
+          <h3>Clase 01 · Gestión de solicitudes en Django</h3>
+          <p class="topic-intro"><strong>Individual</strong></p>
+          <p class="topic-intro">Implementé un formulario de registro y un ModelForm de solicitudes. Validé el código y exigí una descripción más extensa con prioridad alta. La aplicación protege los formularios POST con CSRF y exige permiso para aprobar solicitudes.</p>
+          <p class="topic-intro">El administrador ofrece búsqueda, filtros, estado calculado y aprobación masiva. La revisión funcional comprobó el registro, las validaciones, la aprobación según el rol y las cabeceras añadidas por el middleware.</p>
+          <ul class="practice-resources">
+            <li><a href="https://github.com/taangel687-netizen/SEMANA12-C1-TOCAS">Repositorio de la práctica</a></li>
+          </ul>
+          <div class="evidence-grid">
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-01-captura-01.png" aria-label="Ampliar captura: Formulario de registro">
+                <img src="../assets/semana12/clase-01-captura-01.png" alt="Formulario de registro" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Formulario de registro</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-01-captura-02.png" aria-label="Ampliar captura: Solicitudes del usuario autenticado">
+                <img src="../assets/semana12/clase-01-captura-02.png" alt="Solicitudes del usuario autenticado" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Solicitudes del usuario autenticado</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-01-captura-03.png" aria-label="Ampliar captura: Validación de la prioridad alta">
+                <img src="../assets/semana12/clase-01-captura-03.png" alt="Validación de la prioridad alta" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Validación de la prioridad alta</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-01-captura-04.png" aria-label="Ampliar captura: Administración de solicitudes">
+                <img src="../assets/semana12/clase-01-captura-04.png" alt="Administración de solicitudes" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Administración de solicitudes</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="topic-card">
+          <h3>Clase 02 · Préstamos, consultas médicas y asistencia</h3>
+          <p class="topic-intro"><strong>Grupal con Zair Rojas</strong></p>
+          <p class="topic-intro">Implementamos tres casos con datos ficticios. El sistema de préstamos verifica disponibilidad, fechas y cupo. La agenda médica valida turnos, cruces de horarios y citas por paciente. El portal de asistencia registra jornadas y tramita solicitudes de permiso.</p>
+          <p class="topic-intro">En mi parte trabajé la configuración de Django, las sesiones y el acceso por rol. Probamos que el personal y los titulares solo pudieran abrir los recursos que les correspondían y comprobamos los cambios de estado desde Django Admin.</p>
+          <ul class="practice-resources">
+            <li><a href="https://github.com/ZairRaaa/Semana_12_practica_2">Préstamos de laboratorio</a></li>
+            <li><a href="https://github.com/taangel687-netizen/CASO-2---AGUILAR---ROJAS-Y-TOCAS-">Consultas médicas</a></li>
+            <li><a href="https://github.com/taangel687-netizen/CASO-3---AGUILAR---TOCAS---ROJAS">Asistencia y permisos</a></li>
+          </ul>
+          <div class="evidence-grid">
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-02-captura-01.png" aria-label="Ampliar captura: Validación del stock de equipos">
+                <img src="../assets/semana12/clase-02-captura-01.png" alt="Validación del stock de equipos" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Validación del stock de equipos</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-02-captura-02.png" aria-label="Ampliar captura: Préstamos vencidos en Django Admin">
+                <img src="../assets/semana12/clase-02-captura-02.png" alt="Préstamos vencidos en Django Admin" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Préstamos vencidos en Django Admin</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-02-captura-03.png" aria-label="Ampliar captura: Validación de citas y cruce de horarios">
+                <img src="../assets/semana12/clase-02-captura-03.png" alt="Validación de citas y cruce de horarios" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Validación de citas y cruce de horarios</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-02-captura-04.png" aria-label="Ampliar captura: Acceso restringido al historial de otro paciente">
+                <img src="../assets/semana12/clase-02-captura-04.png" alt="Acceso restringido al historial de otro paciente" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Acceso restringido al historial de otro paciente</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-02-captura-05.png" aria-label="Ampliar captura: Permiso pendiente en el historial del empleado">
+                <img src="../assets/semana12/clase-02-captura-05.png" alt="Permiso pendiente en el historial del empleado" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Permiso pendiente en el historial del empleado</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana12/clase-02-captura-06.png" aria-label="Ampliar captura: Aprobación de permisos en Django Admin">
+                <img src="../assets/semana12/clase-02-captura-06.png" alt="Aprobación de permisos en Django Admin" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Aprobación de permisos en Django Admin</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section id="reflexion" class="content-section">
+        <div class="section-header">
+          <span class="section-number">03</span>
+          <h2>Reflexión Metacognitiva</h2>
+        </div>
+        <div class="reflection-grid">
+          <article class="reflection-card">
+            <h3>¿Qué aprendí?</h3>
+            <p>Aprendí a distribuir las reglas entre formularios, vistas, permisos y administración.</p>
+          </article>
+          <article class="reflection-card">
+            <h3>¿Cómo lo aprendí?</h3>
+            <p>Comprobé cómo cambian la respuesta y las opciones disponibles según los datos ingresados y el rol de la cuenta.</p>
+          </article>
+          <article class="reflection-card">
+            <h3>¿Para qué me sirve?</h3>
+            <p>Puedo aplicar permisos por recurso y reutilizar Django Admin para gestionar solicitudes con varios estados.</p>
+          </article>
+        </div>
+        <div class="key-takeaways">
+          <h4>Conceptos clave</h4>
+          <div class="takeaways-list">
+            <span class="takeaway-tag">Form</span>
+            <span class="takeaway-tag">ModelForm</span>
+            <span class="takeaway-tag">Django Admin</span>
+            <span class="takeaway-tag">Middleware</span>
+            <span class="takeaway-tag">Sesiones</span>
+            <span class="takeaway-tag">Permisos</span>
+            <span class="takeaway-tag">CSRF</span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="week-pagination" aria-label="Navegación entre semanas">
+        <a href="../semana-11/index.html">← Semana 11</a>
+        <a href="../semana-13/index.html">Semana 13 →</a>
+      </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="week-footer">
+      <div class="week-footer-content">
+        <p>Semana 12 - Formularios, administración y sesiones en Django</p>
+        <a href="../index.html" class="footer-link">← Regresar al Portafolio</a>
+      </div>
+    </footer>
+  </body>
+</html>

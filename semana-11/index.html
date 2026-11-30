@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Semana 11 - Introducción a Django y arquitectura MTV | Angel Tocas
+    </title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../semanas-backend.css" />
+  </head>
+  <body class="week-body">
+    <!-- Navegación de Regreso -->
+    <nav class="week-nav">
+      <a href="../index.html" class="back-link">
+        <svg
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          />
+        </svg>
+        Volver al Portafolio
+      </a>
+    </nav>
+
+    <!-- Hero de la Semana -->
+    <header class="week-hero">
+      <div class="week-hero-content">
+        <div class="week-badge">
+          <span class="badge-icon">💻</span>
+          <span>Django · MTV</span>
+        </div>
+        <h1 class="week-title">
+          Semana 11
+          <span class="gradient-text"
+            >Introducción a Django y arquitectura MTV</span
+          >
+        </h1>
+        <p class="week-meta">
+          <span class="meta-item">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path
+                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
+              />
+            </svg>
+            Desarrollo de Aplicaciones Web — UNCP
+          </span>
+          <span class="meta-divider">•</span>
+          <span class="meta-item">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Semana 11
+          </span>
+        </p>
+      </div>
+    </header>
+
+    <main class="week-container">
+      <section id="teoria" class="content-section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <h2>Sesión Teórica</h2>
+        </div>
+        <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
+        <p class="topic-intro">Fuente: Sílabo IS093A · Semana 11</p>
+        <article class="topic-card">
+          <h3>Arquitectura MTV y estructura del proyecto</h3>
+          <p class="topic-intro">En Django, el modelo representa los datos, la vista decide cómo responder y la plantilla presenta el resultado. El proyecto reúne la configuración y las aplicaciones agrupan funcionalidades. El sílabo también contempla la integración con Apache para el despliegue.</p>
+        </article>
+        <article class="topic-card">
+          <h3>URLs, vistas y plantillas</h3>
+          <p class="topic-intro">La configuración de URLs dirige cada petición a una vista basada en función o clase. Una plantilla base concentra la estructura común y las plantillas hijas completan sus bloques con etiquetas y filtros.</p>
+        </article>
+        <article class="topic-card">
+          <h3>Modelos y consultas con el ORM</h3>
+          <p class="topic-intro">Los campos de un modelo describen los datos y las migraciones aplican cambios a la base. El ORM construye consultas como filtros por categoría, búsquedas y ordenamientos que la vista puede pasar a la plantilla.</p>
+        </article>
+      </section>
+
+      <section id="practica" class="content-section">
+        <div class="section-header">
+          <span class="section-number">02</span>
+          <h2>Sesión Práctica</h2>
+        </div>
+        <p class="docente-tag">Mg. Miguel Aguilar Coronación</p>
+        <article class="topic-card">
+          <h3>Clase 01 · Campus Tech</h3>
+          <p class="topic-intro"><strong>Individual</strong></p>
+          <p class="topic-intro">Creé un catálogo con Django y SQLite. La portada usa una vista basada en función y el catálogo, una vista basada en clase. Las plantillas comparten una estructura base y muestran el resultado de las consultas.</p>
+          <p class="topic-intro">El catálogo contiene ocho productos de demostración, admite búsqueda y filtro por disponibilidad, y muestra un estado vacío cuando no hay coincidencias. El informe registra ocho pruebas automatizadas aprobadas.</p>
+          <ul class="practice-resources">
+            <li><a href="https://github.com/taangel687-netizen/SEM11-TOCAS-AGUILAR-C1">Repositorio de la práctica</a></li>
+          </ul>
+          <div class="evidence-grid">
+            <figure class="evidence-card">
+              <a href="../assets/semana11/clase-01-captura-01.png" aria-label="Ampliar captura: Catálogo de Campus Tech">
+                <img src="../assets/semana11/clase-01-captura-01.png" alt="Catálogo de Campus Tech" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Catálogo de Campus Tech</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana11/clase-01-captura-02.png" aria-label="Ampliar captura: Búsqueda de productos">
+                <img src="../assets/semana11/clase-01-captura-02.png" alt="Búsqueda de productos" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Búsqueda de productos</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana11/clase-01-captura-03.png" aria-label="Ampliar captura: Resultado de las pruebas de Django">
+                <img src="../assets/semana11/clase-01-captura-03.png" alt="Resultado de las pruebas de Django" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Resultado de las pruebas de Django</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="topic-card">
+          <h3>Clase 02 · Nexo Tech</h3>
+          <p class="topic-intro"><strong>Grupal con Zair Rojas</strong></p>
+          <p class="topic-intro">Desarrollamos un catálogo tecnológico con una portada que destaca productos y una ListView que consulta SQLite. El modelo Producto reúne nombre, descripción, precio, categoría, stock, imagen y estado destacado.</p>
+          <p class="topic-intro">Las plantillas reutilizan la navegación. Las capturas muestran el catálogo completo, el filtro de audio y la distribución en pantallas pequeñas.</p>
+          <ul class="practice-resources">
+            <li><a href="https://github.com/taangel687-netizen/SEM11-TOCAS-ROJAS">Repositorio de la práctica</a></li>
+          </ul>
+          <div class="evidence-grid">
+            <figure class="evidence-card">
+              <a href="../assets/semana11/clase-02-captura-01.png" aria-label="Ampliar captura: Portada de Nexo Tech">
+                <img src="../assets/semana11/clase-02-captura-01.png" alt="Portada de Nexo Tech" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Portada de Nexo Tech</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana11/clase-02-captura-02.png" aria-label="Ampliar captura: Catálogo filtrado por audio">
+                <img src="../assets/semana11/clase-02-captura-02.png" alt="Catálogo filtrado por audio" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Catálogo filtrado por audio</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana11/clase-02-captura-03.png" aria-label="Ampliar captura: Catálogo en pantalla móvil">
+                <img src="../assets/semana11/clase-02-captura-03.png" alt="Catálogo en pantalla móvil" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Catálogo en pantalla móvil</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section id="reflexion" class="content-section">
+        <div class="section-header">
+          <span class="section-number">03</span>
+          <h2>Reflexión Metacognitiva</h2>
+        </div>
+        <div class="reflection-grid">
+          <article class="reflection-card">
+            <h3>¿Qué aprendí?</h3>
+            <p>Relacioné cada URL con su vista, los datos del ORM y la plantilla que se renderiza.</p>
+          </article>
+          <article class="reflection-card">
+            <h3>¿Cómo lo aprendí?</h3>
+            <p>Construí y comparé dos catálogos con vistas basadas en funciones y clases, búsqueda y filtros.</p>
+          </article>
+          <article class="reflection-card">
+            <h3>¿Para qué me sirve?</h3>
+            <p>Puedo reutilizar las plantillas y el patrón de consultas para desarrollar catálogos con más tipos de productos.</p>
+          </article>
+        </div>
+        <div class="key-takeaways">
+          <h4>Conceptos clave</h4>
+          <div class="takeaways-list">
+            <span class="takeaway-tag">Django</span>
+            <span class="takeaway-tag">MTV</span>
+            <span class="takeaway-tag">URLs</span>
+            <span class="takeaway-tag">Vistas</span>
+            <span class="takeaway-tag">Plantillas</span>
+            <span class="takeaway-tag">ORM</span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="week-pagination" aria-label="Navegación entre semanas">
+        <a href="../semana-10/index.html">← Semana 10</a>
+        <a href="../semana-12/index.html">Semana 12 →</a>
+      </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="week-footer">
+      <div class="week-footer-content">
+        <p>Semana 11 - Introducción a Django y arquitectura MTV</p>
+        <a href="../index.html" class="footer-link">← Regresar al Portafolio</a>
+      </div>
+    </footer>
+  </body>
+</html>

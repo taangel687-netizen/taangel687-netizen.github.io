@@ -83,20 +83,75 @@
           <span class="section-number">01</span>
           <h2>Sesión Teórica</h2>
         </div>
-        <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
-        <p class="topic-intro">Fuente: Sílabo IS093A · Semana 10</p>
-        <article class="topic-card">
+        <div class="theory-overview">
+          <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
+          <p class="theory-source">Fuente: Sílabo IS093A · Semana 10</p>
+          <p class="theory-lead">Python reúne estructuras para representar datos, funciones para transformarlos y clases para mantener juntas las reglas de un objeto. En la primera práctica, esas piezas se aplican a un inventario por consola.</p>
+          <ol class="theory-flow" aria-label="Secuencia del proceso">
+            <li>Entrada de consola</li>
+            <li>Conversión y validación</li>
+            <li>Operación del producto</li>
+            <li>Resultado o excepción</li>
+          </ol>
+        </div>
+        <article class="theory-topic">
           <h3>Sintaxis y estructuras de datos</h3>
-          <p class="topic-intro">La indentación delimita bloques en Python. Las listas son mutables, las tuplas agrupan valores en una secuencia inmutable y los diccionarios asocian claves con valores. Condicionales y bucles permiten decidir y repetir operaciones.</p>
+          <p>La indentación agrupa instrucciones en bloques. Un condicional decide qué operaciones ejecutar y un bucle permite recorrer colecciones o repetir una acción mientras se cumple una condición.</p>
+          <p>Una lista mantiene una secuencia que se puede modificar. Una tupla agrupa elementos con una estructura fija. Un diccionario recupera valores por clave, por ejemplo, un producto por su identificador.</p>
         </article>
-        <article class="topic-card">
-          <h3>Funciones, módulos y excepciones</h3>
-          <p class="topic-intro">Una función agrupa instrucciones y puede devolver un valor. Los módulos agrupan definiciones reutilizables. Las excepciones permiten que quien llama a una función trate por separado los resultados válidos y los errores.</p>
+        <article class="theory-topic">
+          <h3>Funciones, módulos y manejo de errores</h3>
+          <p>Una función recibe argumentos y puede devolver un valor con return. Conviene concentrar una regla en la función que la conoce, por ejemplo, convertir y validar una cantidad antes de que el menú la use. Un módulo reúne funciones o clases relacionadas para importarlas desde otros archivos.</p>
+          <p>ValueError indica que una conversión recibió un valor inapropiado. En la aplicación se pueden definir excepciones como ValidationError o NotFoundError para expresar casos del inventario y dejar que el menú decida qué mensaje mostrar.</p>
         </article>
-        <article class="topic-card">
-          <h3>Programación orientada a objetos</h3>
-          <p class="topic-intro">Las clases definen atributos y métodos. El encapsulamiento concentra las reglas de acceso y validación, mientras que el polimorfismo permite usar la misma operación con implementaciones diferentes. En herencia múltiple, el orden de resolución de métodos determina dónde se busca cada método.</p>
+        <article class="theory-topic">
+          <h3>Clases, encapsulamiento y polimorfismo</h3>
+          <p>Una clase define comportamiento y cada instancia conserva sus propios atributos. El inicializador __init__ establece su estado inicial. Una propiedad permite exponer un atributo y centralizar sus comprobaciones.</p>
+          <p>Distintos tipos de producto pueden implementar el mismo método de cálculo de precio. Un mixin aporta un comportamiento reutilizable, como un descuento. Cuando hay herencia múltiple, el MRO define el orden en que Python busca métodos. __del__ es un finalizador y su ejecución tiene restricciones, por lo que la liberación explícita de recursos se gestiona mejor con un bloque with.</p>
         </article>
+        <figure class="theory-example">
+          <figcaption>Una regla de inventario en Python</figcaption>
+          <pre tabindex="0"><code>def validar_stock(entrada):
+    stock = int(entrada)
+    if stock &lt; 0:
+        raise ValueError(&quot;El stock debe ser cero o mayor&quot;)
+    return stock</code></pre>
+          <p>La conversión falla si la entrada no es un entero. La segunda comprobación detecta valores que sí son enteros pero incumplen la regla del inventario.</p>
+        </figure>
+        <div class="theory-table" tabindex="0" role="region" aria-labelledby="theory-caption">
+          <table>
+            <caption id="theory-caption">Colecciones para un inventario</caption>
+            <thead>
+              <tr>
+                <th scope="col">Estructura</th>
+                <th scope="col">Cuándo usarla</th>
+                <th scope="col">Ejemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Lista</th>
+                <td>Mostrar un conjunto ordenado</td>
+                <td>Productos del catálogo</td>
+              </tr>
+              <tr>
+                <th scope="row">Tupla</th>
+                <td>Agrupar valores de estructura fija</td>
+                <td>Un par de límites de precio</td>
+              </tr>
+              <tr>
+                <th scope="row">Diccionario</th>
+                <td>Buscar por una clave</td>
+                <td>Producto asociado a un código</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="theory-practice" aria-labelledby="theory-practice-title">
+          <h3 id="theory-practice-title">De la teoría a la práctica</h3>
+          <p>En Python, la consola muestra un mensaje ante un error del usuario. En la segunda práctica, la API Express comunica casos equivalentes mediante estados HTTP como 400 y 404.</p>
+          <a href="#practica">Ver las prácticas y sus evidencias ↓</a>
+        </aside>
       </section>
 
       <section id="practica" class="content-section">
@@ -172,16 +227,34 @@
         </div>
         <div class="reflection-grid">
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">💡</div>
             <h3>¿Qué aprendí?</h3>
-            <p>Aprendí a expresar reglas de productos mediante clases y a comunicar errores de forma predecible en consola y en HTTP.</p>
+            <p>Aprendí a representar productos con clases y a definir una misma operación de precio final para libros y electrónicos. Entendí cómo las propiedades concentran reglas sobre los atributos y cómo las excepciones permiten diferenciar una entrada inválida de un producto inexistente. En la segunda clase apliqué esas diferencias a una API con Express y MySQL.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🎯</div>
             <h3>¿Cómo lo aprendí?</h3>
-            <p>Probé operaciones válidas y casos de error con capturas de consola y una colección de peticiones a la API.</p>
+            <p>En la práctica grupal trabajé el menú de consola, las validaciones y las excepciones. Probamos una operación exitosa, datos inválidos y una búsqueda sin coincidencias. En la API individual usé una colección de peticiones para comprobar las operaciones del inventario y la respuesta cuando fallaba la conexión con MySQL.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧭</div>
             <h3>¿Para qué me sirve?</h3>
-            <p>Puedo aplicar las mismas reglas de validación al diseñar interfaces y servicios que consumen datos de un inventario.</p>
+            <p>Me sirve para organizar las reglas de un inventario independientemente de su interfaz. Un menú de consola puede explicar el error con un mensaje y un cliente web puede interpretarlo mediante un código HTTP. En los dos casos, la regla que decide si el stock o el precio son válidos debe estar clara.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧩</div>
+            <h3>¿Qué dificultades tuve?</h3>
+            <p>Una dificultad fue distinguir errores que desde el menú parecían iguales. Un dato con formato incorrecto, un código que no existe y un fallo interno requieren respuestas distintas. En Python también tuve que entender cómo el mixin de descuentos encaja en la jerarquía y cómo se resuelve un método en herencia múltiple.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🛠️</div>
+            <h3>¿Cómo las superé?</h3>
+            <p>En la consola separé los casos con las excepciones ValidationError y NotFoundError. Para la API comprobé los estados 400 y 404 con solicitudes diferentes y probé el 500 con la base de datos no disponible. Las capturas quedaron como evidencia de qué entrada o condición producía cada resultado.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🚀</div>
+            <h3>¿Cómo lo aplicaré?</h3>
+            <p>En otro inventario voy a definir primero las reglas de los productos y luego conectarlas al menú o a la API. Prepararé datos de prueba para crear, consultar, editar y eliminar productos, además de entradas inválidas y búsquedas sin coincidencias. Así podré detectar si un cambio en la interfaz altera el comportamiento del servicio.</p>
           </article>
         </div>
         <div class="key-takeaways">

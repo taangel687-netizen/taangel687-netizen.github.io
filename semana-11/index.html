@@ -83,20 +83,75 @@
           <span class="section-number">01</span>
           <h2>Sesión Teórica</h2>
         </div>
-        <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
-        <p class="topic-intro">Fuente: Sílabo IS093A · Semana 11</p>
-        <article class="topic-card">
+        <div class="theory-overview">
+          <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
+          <p class="theory-source">Fuente: Sílabo IS093A · Semana 11</p>
+          <p class="theory-lead">En Django, una solicitud de catálogo pasa por la configuración de URLs, llega a una vista y puede consultar modelos antes de renderizar una plantilla. La arquitectura MTV ayuda a identificar en qué archivo vive cada decisión.</p>
+          <ol class="theory-flow" aria-label="Secuencia del proceso">
+            <li>URL solicitada</li>
+            <li>Vista de Django</li>
+            <li>Consulta al modelo</li>
+            <li>Plantilla HTML</li>
+            <li>Respuesta</li>
+          </ol>
+        </div>
+        <article class="theory-topic">
           <h3>Arquitectura MTV y estructura del proyecto</h3>
-          <p class="topic-intro">En Django, el modelo representa los datos, la vista decide cómo responder y la plantilla presenta el resultado. El proyecto reúne la configuración y las aplicaciones agrupan funcionalidades. El sílabo también contempla la integración con Apache para el despliegue.</p>
+          <p>El modelo define los datos, la plantilla describe cómo presentarlos y la vista decide qué respuesta construir. En Django, el enrutamiento y la vista asumen parte del trabajo que otros frameworks asignan al controlador en MVC.</p>
+          <p>El proyecto contiene los ajustes globales y la configuración de URLs principal. Una aplicación agrupa modelos, vistas y plantillas de una funcionalidad. manage.py permite ejecutar migraciones, pruebas y el servidor local. Para desplegar con Apache se puede servir la aplicación mediante WSGI.</p>
         </article>
-        <article class="topic-card">
-          <h3>URLs, vistas y plantillas</h3>
-          <p class="topic-intro">La configuración de URLs dirige cada petición a una vista basada en función o clase. Una plantilla base concentra la estructura común y las plantillas hijas completan sus bloques con etiquetas y filtros.</p>
+        <article class="theory-topic">
+          <h3>Enrutamiento, vistas y plantillas</h3>
+          <p>Django compara la ruta con los patrones de URL. Una vista basada en función funciona bien para una portada simple. Una vista basada en clase como ListView ofrece un punto de partida para listados y métodos donde personalizar la consulta.</p>
+          <p>Las plantillas hijas extienden una base y rellenan bloques. Etiquetas como for recorren los productos y filtros como default controlan cómo se muestran los valores. La vista pasa datos a la plantilla mediante el contexto.</p>
         </article>
-        <article class="topic-card">
-          <h3>Modelos y consultas con el ORM</h3>
-          <p class="topic-intro">Los campos de un modelo describen los datos y las migraciones aplican cambios a la base. El ORM construye consultas como filtros por categoría, búsquedas y ordenamientos que la vista puede pasar a la plantilla.</p>
+        <article class="theory-topic">
+          <h3>Modelos, migraciones y ORM</h3>
+          <p>Los campos del modelo expresan tipos y restricciones. Las migraciones registran y aplican cambios al esquema. Una consulta del ORM puede filtrar, ordenar o combinar criterios antes de devolver las filas necesarias.</p>
+          <p>Para buscar productos disponibles, una consulta puede combinar el texto recibido con una condición sobre el stock. La plantilla también necesita un estado vacío cuando la consulta no encuentra coincidencias.</p>
         </article>
+        <figure class="theory-example">
+          <figcaption>Consulta de catálogo con Django ORM</figcaption>
+          <pre tabindex="0"><code>productos = Producto.objects.filter(
+    nombre__icontains=termino,
+    stock__gt=0,
+).order_by(&quot;nombre&quot;)</code></pre>
+          <p>La consulta busca coincidencias sin distinguir mayúsculas, conserva los productos en stock y los ordena por nombre.</p>
+        </figure>
+        <div class="theory-table" tabindex="0" role="region" aria-labelledby="theory-caption">
+          <table>
+            <caption id="theory-caption">Responsabilidades en MTV</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pieza</th>
+                <th scope="col">Responsabilidad</th>
+                <th scope="col">Ejemplo de catálogo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Modelo</th>
+                <td>Representar datos y relaciones</td>
+                <td>Producto con nombre, categoría y stock</td>
+              </tr>
+              <tr>
+                <th scope="row">Vista</th>
+                <td>Interpretar la petición y preparar el contexto</td>
+                <td>Seleccionar productos disponibles</td>
+              </tr>
+              <tr>
+                <th scope="row">Plantilla</th>
+                <td>Renderizar el resultado</td>
+                <td>Mostrar tarjetas o el estado vacío</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="theory-practice" aria-labelledby="theory-practice-title">
+          <h3 id="theory-practice-title">De la teoría a la práctica</h3>
+          <p>Compara Campus Tech y Nexo Tech. En ambos se puede seguir la misma relación entre las URLs, la vista de listado, la consulta y la plantilla.</p>
+          <a href="#practica">Ver las prácticas y sus evidencias ↓</a>
+        </aside>
       </section>
 
       <section id="practica" class="content-section">
@@ -172,16 +227,34 @@
         </div>
         <div class="reflection-grid">
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">💡</div>
             <h3>¿Qué aprendí?</h3>
-            <p>Relacioné cada URL con su vista, los datos del ORM y la plantilla que se renderiza.</p>
+            <p>Aprendí a recorrer la arquitectura MTV en un proyecto real. La URL lleva a una vista, el modelo organiza los datos y la plantilla construye la página con el contexto que recibe. También distinguí cuándo basta una vista basada en función y cuándo un listado se beneficia de una ListView.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🎯</div>
             <h3>¿Cómo lo aprendí?</h3>
-            <p>Construí y comparé dos catálogos con vistas basadas en funciones y clases, búsqueda y filtros.</p>
+            <p>Construí Campus Tech con una portada basada en función y un catálogo basado en clase. Apliqué búsqueda y filtros sobre los productos y comprobé el estado vacío. En Nexo Tech retomamos el mismo patrón y revisamos el filtro de audio y la presentación del catálogo en una pantalla pequeña.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧭</div>
             <h3>¿Para qué me sirve?</h3>
-            <p>Puedo reutilizar las plantillas y el patrón de consultas para desarrollar catálogos con más tipos de productos.</p>
+            <p>Me sirve para localizar el origen de un problema durante el desarrollo. Si una URL falla, reviso su configuración. Si los productos que aparecen no corresponden al filtro, reviso la consulta de la vista. Si el resultado es correcto pero la página se ve mal, reviso la plantilla y sus estilos.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧩</div>
+            <h3>¿Qué dificultades tuve?</h3>
+            <p>Lo más difícil fue separar la selección de productos de la lógica visual. La búsqueda y el filtro pueden cambiar juntos, y la página tiene que explicar qué pasó cuando la combinación no devuelve productos. También tuve que entender qué estructura podía compartir entre las pantallas sin repetir el HTML.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🛠️</div>
+            <h3>¿Cómo las superé?</h3>
+            <p>Separé las consultas en la vista y reutilicé una plantilla base para la estructura de la página. Probé el catálogo con datos de demostración, una búsqueda con resultados y una búsqueda vacía. Las ocho pruebas de Campus Tech y las capturas de Nexo Tech me permitieron revisar tanto el comportamiento como su presentación.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🚀</div>
+            <h3>¿Cómo lo aplicaré?</h3>
+            <p>En el siguiente catálogo definiré las URLs, los campos del modelo y la plantilla base antes de pulir las tarjetas. Añadiré pruebas para búsqueda, disponibilidad y ausencia de resultados. También revisaré el listado en móvil antes de dar por terminada la página.</p>
           </article>
         </div>
         <div class="key-takeaways">

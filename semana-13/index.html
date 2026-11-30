@@ -83,20 +83,78 @@
           <span class="section-number">01</span>
           <h2>Sesión Teórica</h2>
         </div>
-        <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
-        <p class="topic-intro">Fuente: Sílabo IS093A · Semana 13</p>
-        <article class="topic-card">
-          <h3>Recursos REST e hipermedia</h3>
-          <p class="topic-intro">Una API organiza sus recursos mediante URLs y operaciones HTTP. Los enlaces hipermedia permiten descubrir recursos relacionados o próximas acciones. HATEOAS utiliza esos enlaces para orientar la navegación del cliente por la API.</p>
+        <div class="theory-overview">
+          <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
+          <p class="theory-source">Fuente: Sílabo IS093A · Semana 13</p>
+          <p class="theory-lead">Diseñar una API REST requiere definir recursos, operaciones HTTP y representaciones que el cliente pueda entender. Django REST Framework aporta serializadores, vistas y routers para implementar ese contrato.</p>
+          <ol class="theory-flow" aria-label="Secuencia del proceso">
+            <li>Cliente HTTP</li>
+            <li>Router</li>
+            <li>ViewSet</li>
+            <li>Serializador y modelo</li>
+            <li>Respuesta JSON</li>
+          </ol>
+        </div>
+        <article class="theory-topic">
+          <h3>Recursos, métodos e hipermedia</h3>
+          <p>Una URL identifica un recurso o una colección, por ejemplo /api/tareas/ y /api/tareas/7/. El método expresa la operación. La respuesta comunica el resultado con un estado HTTP y puede incluir datos o enlaces.</p>
+          <p>Un enlace al detalle permite descubrir la URL de un recurso desde el listado. HATEOAS lleva esa idea a las acciones que el cliente puede seguir según el estado actual. Por ejemplo, una tarea pendiente puede anunciar una acción para completarla.</p>
         </article>
-        <article class="topic-card">
-          <h3>Serializadores, ViewSets y routers</h3>
-          <p class="topic-intro">Los serializadores transforman datos y validan entradas. Los ViewSets agrupan operaciones de un recurso y los routers generan las rutas asociadas. El filtrado, el orden y la paginación ayudan al cliente a recuperar la parte del conjunto que necesita.</p>
+        <article class="theory-topic">
+          <h3>Serialización, rutas y consultas</h3>
+          <p>El serializador transforma objetos en representaciones, valida los datos recibidos y define los campos visibles. Un ViewSet reúne varias operaciones y DefaultRouter construye sus rutas. Una acción personalizada representa una transición que necesita una operación propia.</p>
+          <p>El filtrado reduce qué recursos coinciden, el orden determina cómo aparecen y la paginación limita cuántos devuelve cada respuesta. Incluir enlaces siguiente y anterior facilita recorrer una colección grande.</p>
         </article>
-        <article class="topic-card">
-          <h3>Consumo y controles de acceso</h3>
-          <p class="topic-intro">Una interfaz puede pedir datos asíncronamente. CORS establece qué orígenes pueden leer respuestas desde el navegador, CSRF protege operaciones autenticadas por sesión y los límites de frecuencia ayudan a controlar el volumen de solicitudes.</p>
+        <article class="theory-topic">
+          <h3>Consumo desde el navegador y límites</h3>
+          <p>Un frontend puede consumir JSON con una petición asíncrona. CORS controla qué orígenes pueden acceder a respuestas desde el navegador. CSRF protege acciones autenticadas por sesión frente a peticiones iniciadas desde otros sitios. Los permisos del backend se verifican en cada operación privada.</p>
+          <p>Cuando una cuenta supera su límite de solicitudes, la API puede responder 429 e indicar cuándo volver a intentar con Retry-After. OpenAPI describe las rutas, esquemas y respuestas para que el cliente conozca el contrato antes de integrarse.</p>
         </article>
+        <figure class="theory-example">
+          <figcaption>Una consulta paginada al recurso de tareas</figcaption>
+          <pre tabindex="0"><code>GET /api/tareas/?search=informe&amp;page=2
+Accept: application/json</code></pre>
+          <p>La búsqueda se aplica al conjunto antes de devolver la página solicitada. En una lista paginada, el cuerpo puede incluir el total, los enlaces de navegación y los resultados de esa página.</p>
+        </figure>
+        <div class="theory-table" tabindex="0" role="region" aria-labelledby="theory-caption">
+          <table>
+            <caption id="theory-caption">Operaciones sobre tareas</caption>
+            <thead>
+              <tr>
+                <th scope="col">Método y ruta</th>
+                <th scope="col">Acción</th>
+                <th scope="col">Estado habitual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">GET /api/tareas/</th>
+                <td>Consultar el listado</td>
+                <td>200 OK</td>
+              </tr>
+              <tr>
+                <th scope="row">POST /api/tareas/</th>
+                <td>Crear una tarea</td>
+                <td>201 Created</td>
+              </tr>
+              <tr>
+                <th scope="row">PATCH /api/tareas/7/</th>
+                <td>Actualizar algunos campos</td>
+                <td>200 OK</td>
+              </tr>
+              <tr>
+                <th scope="row">DELETE /api/tareas/7/</th>
+                <td>Eliminar la tarea</td>
+                <td>204 No Content</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="theory-practice" aria-labelledby="theory-practice-title">
+          <h3 id="theory-practice-title">De la teoría a la práctica</h3>
+          <p>La API de tareas permite comprobar el CRUD y la navegación. Biblioteca y TecnoMarket añaden reglas de negocio sobre stock, roles y propiedad que también forman parte del contrato.</p>
+          <a href="#practica">Ver las prácticas y sus evidencias ↓</a>
+        </aside>
       </section>
 
       <section id="practica" class="content-section">
@@ -178,16 +236,34 @@
         </div>
         <div class="reflection-grid">
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">💡</div>
             <h3>¿Qué aprendí?</h3>
-            <p>Aprendí a combinar serializadores, rutas y permisos para que cada recurso tenga operaciones claras y verificables.</p>
+            <p>Aprendí a definir un contrato para cada recurso: su URL, los campos que expone, las operaciones que admite y las respuestas que devuelve. En Django REST Framework, el serializador valida los datos, el ViewSet reúne operaciones y el router publica las rutas. Luego puedo documentar ese contrato con OpenAPI.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🎯</div>
             <h3>¿Cómo lo aprendí?</h3>
-            <p>Probé el contrato HTTP y comparé una API de tareas con flujos de negocio que modifican stock y requieren transacciones.</p>
+            <p>Empecé con una API de tareas que permitía crear, consultar, actualizar, eliminar y completar tareas. Después apliqué esos conceptos a la biblioteca y TecnoMarket, donde además había préstamos, compras y reseñas. Usé las pruebas y las respuestas registradas para comprobar qué ocurría al aplicar filtros, paginar o acceder con distintos permisos.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧭</div>
             <h3>¿Para qué me sirve?</h3>
-            <p>Puedo usar el esquema OpenAPI para integrar un frontend y comprobar el acceso por propietario antes de exponer recursos privados.</p>
+            <p>Me sirve para coordinar el trabajo entre frontend y backend. Si una pantalla de catálogo sabe cómo navegar páginas y cómo interpretar un error, puede responder mejor al usuario. Un esquema documentado también ayuda a revisar qué se puede cambiar en el servidor sin afectar a los clientes que ya consumen la API.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧩</div>
+            <h3>¿Qué dificultades tuve?</h3>
+            <p>Lo más difícil fue mantener el stock coherente en operaciones que modificaban varios registros, como un préstamo o una compra. En la API de tareas, otro caso fue actualizar solo una fecha con PATCH y comprobar el rango completo usando también la fecha que permanecía guardada.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🛠️</div>
+            <h3>¿Cómo las superé?</h3>
+            <p>En los préstamos y las compras agrupé los cambios en transacciones y volví a comprobar el stock o el cupo antes de guardar. Para las tareas, la validación considera la fecha existente cuando el cliente envía solo la otra. Las pruebas automatizadas y la colección de solicitudes me permitieron comprobar esos casos junto al flujo normal.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🚀</div>
+            <h3>¿Cómo lo aplicaré?</h3>
+            <p>En otra API definiré primero los recursos, las acciones y sus permisos. Después documentaré respuestas de éxito y de error en OpenAPI y prepararé pruebas para actualizaciones parciales, acceso por propietario y acciones que cambien stock. Así podré integrar el frontend con ejemplos que reproduzcan los casos del negocio.</p>
           </article>
         </div>
         <div class="key-takeaways">

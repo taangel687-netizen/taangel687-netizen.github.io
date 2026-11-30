@@ -83,20 +83,83 @@
           <span class="section-number">01</span>
           <h2>Sesión Teórica</h2>
         </div>
-        <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
-        <p class="topic-intro">Fuente: Sílabo IS093A · Semana 12</p>
-        <article class="topic-card">
-          <h3>Formularios y validación</h3>
-          <p class="topic-intro">Form define campos para entradas que no necesitan corresponder a un modelo. ModelForm genera campos a partir del modelo. La validación comprueba formatos y reglas entre campos antes de acceder a los datos limpios y guardar.</p>
+        <div class="theory-overview">
+          <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
+          <p class="theory-source">Fuente: Sílabo IS093A · Semana 12</p>
+          <p class="theory-lead">Un formulario backend transforma una entrada en datos que se pueden usar con seguridad. Después de validarlos, la aplicación comprueba si la cuenta tiene permiso para realizar la operación.</p>
+          <ol class="theory-flow" aria-label="Secuencia del proceso">
+            <li>Entrada del usuario</li>
+            <li>Form o ModelForm</li>
+            <li>Datos validados</li>
+            <li>Comprobación de permisos</li>
+            <li>Guardado o respuesta</li>
+          </ol>
+        </div>
+        <article class="theory-topic">
+          <h3>Formularios y validación de datos</h3>
+          <p>Form permite definir campos independientes de un modelo. ModelForm deriva campos de un modelo y puede guardar una instancia cuando la información es válida. Conviene declarar explícitamente los campos que un usuario puede editar.</p>
+          <p>La validación puede comprobar un campo en clean_&lt;campo&gt;() o comparar varios en clean(). La normalización, como eliminar espacios alrededor de un código, prepara valores consistentes antes de aplicar reglas. La vista usa cleaned_data después de is_valid().</p>
+          <p>La plantilla muestra errores cerca de la entrada. El backend vuelve a comprobar las reglas incluso cuando el navegador ya validó el formulario.</p>
         </article>
-        <article class="topic-card">
-          <h3>Django Admin</h3>
-          <p class="topic-intro">Al registrar un modelo se obtiene una interfaz para administrarlo. ModelAdmin permite elegir columnas, agregar filtros y búsqueda, mostrar campos calculados y definir acciones sobre registros seleccionados.</p>
+        <article class="theory-topic">
+          <h3>Django Admin y operaciones por rol</h3>
+          <p>ModelAdmin permite configurar columnas, filtros, búsqueda, campos calculados y formularios de administración. Una acción masiva puede procesar registros seleccionados, por ejemplo, solicitudes pendientes que pasan a aprobadas.</p>
+          <p>La regla de aprobación también debe existir en el servidor. Si un empleado puede ver sus solicitudes, todavía hace falta verificar qué cambios permite su rol y si el recurso pertenece a su área.</p>
         </article>
-        <article class="topic-card">
-          <h3>Middleware, sesiones y permisos</h3>
-          <p class="topic-intro">El middleware interviene durante el procesamiento de peticiones y respuestas. La sesión conserva el estado de un visitante y la autenticación identifica su cuenta. Los permisos y las reglas del recurso determinan qué operaciones puede realizar.</p>
+        <article class="theory-topic">
+          <h3>Middleware, sesiones y protección de peticiones</h3>
+          <p>El middleware interviene alrededor de la vista y se puede usar para registrar duración o añadir cabeceras. La sesión conserva datos entre peticiones y permite mantener el inicio de sesión. La autenticación identifica a la persona y la autorización decide qué puede hacer.</p>
+          <p>Un formulario que modifica datos mediante POST incluye un token CSRF. Django lo comprueba antes de procesar la escritura. Las reglas de acceso también se verifican al abrir directamente la URL del recurso.</p>
         </article>
+        <figure class="theory-example">
+          <figcaption>Validación entre campos en un formulario Django</figcaption>
+          <pre tabindex="0"><code>def clean(self):
+    datos = super().clean()
+    descripcion = datos.get(&quot;descripcion&quot;) or &quot;&quot;
+    if datos.get(&quot;prioridad&quot;) == &quot;alta&quot; and len(descripcion) &lt; 30:
+        self.add_error(&quot;descripcion&quot;, &quot;Describe el motivo con más detalle.&quot;)
+    return datos</code></pre>
+          <p>Este ejemplo muestra cómo una regla depende de dos campos y cómo devolver el error junto al dato que se debe corregir.</p>
+        </figure>
+        <div class="theory-table" tabindex="0" role="region" aria-labelledby="theory-caption">
+          <table>
+            <caption id="theory-caption">Comprobaciones en el servidor</caption>
+            <thead>
+              <tr>
+                <th scope="col">Pregunta</th>
+                <th scope="col">Mecanismo</th>
+                <th scope="col">Ejemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">¿Son válidos los datos?</th>
+                <td>Formulario y validadores</td>
+                <td>La fecha final es posterior a la inicial</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Quién hace la petición?</th>
+                <td>Autenticación y sesión</td>
+                <td>La cuenta de un empleado está iniciada</td>
+              </tr>
+              <tr>
+                <th scope="row">¿Puede ejecutar la acción?</th>
+                <td>Permiso y comprobación del recurso</td>
+                <td>Solo la jefatura autorizada aprueba el permiso</td>
+              </tr>
+              <tr>
+                <th scope="row">¿El POST es legítimo?</th>
+                <td>Protección CSRF</td>
+                <td>El formulario incluye un token válido</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="theory-practice" aria-labelledby="theory-practice-title">
+          <h3 id="theory-practice-title">De la teoría a la práctica</h3>
+          <p>En los casos grupales, un formulario válido puede registrar un préstamo o una cita. La auditoría, el historial y las aprobaciones requieren además comprobar permisos sobre cada recurso.</p>
+          <a href="#practica">Ver las prácticas y sus evidencias ↓</a>
+        </aside>
       </section>
 
       <section id="practica" class="content-section">
@@ -198,16 +261,34 @@
         </div>
         <div class="reflection-grid">
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">💡</div>
             <h3>¿Qué aprendí?</h3>
-            <p>Aprendí a distribuir las reglas entre formularios, vistas, permisos y administración.</p>
+            <p>Aprendí a distinguir el formulario de registro de un ModelForm vinculado a una solicitud. También entendí que validar datos, identificar la cuenta y decidir si puede aprobar un registro son comprobaciones diferentes. Django Admin facilitó revisar solicitudes con búsqueda, filtros y acciones sobre registros seleccionados.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🎯</div>
             <h3>¿Cómo lo aprendí?</h3>
-            <p>Comprobé cómo cambian la respuesta y las opciones disponibles según los datos ingresados y el rol de la cuenta.</p>
+            <p>En la práctica individual trabajé con solicitudes de distinta prioridad y comprobé cómo cambiaban los errores y las opciones según la cuenta. En el trabajo grupal vi el mismo esquema en préstamos, citas y permisos. Los tres casos tenían reglas distintas, aunque todos necesitaban sesiones y restricciones por rol.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧭</div>
             <h3>¿Para qué me sirve?</h3>
-            <p>Puedo aplicar permisos por recurso y reutilizar Django Admin para gestionar solicitudes con varios estados.</p>
+            <p>Me sirve para diseñar sistemas en los que varias personas trabajan sobre los mismos datos. Por ejemplo, un empleado puede consultar sus permisos y una jefatura puede aprobar los de su área. Tener esa regla en el servidor permite aplicarla desde cualquier pantalla que inicie la operación.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧩</div>
+            <h3>¿Qué dificultades tuve?</h3>
+            <p>La dificultad fue reconocer cuándo una entrada válida todavía debía rechazarse. Una solicitud puede tener todos los campos correctos y pertenecer a un usuario autenticado, pero ese usuario puede carecer de permisos para aprobarla. Algo parecido ocurre cuando alguien conoce la URL de un historial ajeno.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🛠️</div>
+            <h3>¿Cómo las superé?</h3>
+            <p>Probé las operaciones con perfiles distintos y revisé qué pasaba al abrir directamente las rutas protegidas. El proyecto individual comprobó la creación y la aprobación con permisos adecuados. En el trabajo grupal, las capturas de acceso denegado y de cambios de estado mostraron cómo respondía el backend en ambos casos.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🚀</div>
+            <h3>¿Cómo lo aplicaré?</h3>
+            <p>Antes de programar otro flujo de solicitudes, anotaré quién puede crear, consultar o cambiar cada registro y qué estados admite. Después prepararé pruebas con el titular, una cuenta autorizada y otra sin permiso. Dejaré en el formulario los mensajes que ayudan al usuario a corregir sus datos.</p>
           </article>
         </div>
         <div class="key-takeaways">

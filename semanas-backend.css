@@ -70,3 +70,163 @@
 .reflection-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
+
+/* Sesiones teóricas de la segunda unidad */
+.theory-overview,
+.theory-topic,
+.theory-example,
+.theory-table,
+.theory-practice {
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(0, 212, 255, 0.16);
+  border-radius: 16px;
+  background: var(--bg-secondary);
+}
+
+.theory-overview,
+.theory-topic,
+.theory-example,
+.theory-practice {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.theory-overview {
+  background: linear-gradient(145deg, #153356, var(--bg-secondary) 68%);
+}
+
+.theory-overview .docente-tag {
+  margin-bottom: 0.5rem;
+}
+
+.theory-source {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.theory-lead {
+  max-width: 72ch;
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 2.1vw, 1.25rem);
+}
+
+.theory-flow {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  list-style: none;
+}
+
+.theory-flow li {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 0.65rem;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 10px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.theory-flow li + li::before {
+  content: "→" / "";
+  position: absolute;
+  right: calc(100% + 0.34rem);
+  color: var(--accent-primary);
+}
+
+.theory-topic {
+  border-inline-start: 3px solid var(--accent-primary);
+}
+
+.theory-topic h3,
+.theory-practice h3,
+.theory-example figcaption,
+.theory-table caption {
+  color: var(--text-primary);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.theory-topic p,
+.theory-practice p,
+.theory-example p {
+  max-width: 78ch;
+  margin-top: 0.6rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.theory-example pre {
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--bg-primary);
+  color: #a8e8f7;
+  font-size: 0.9rem;
+}
+
+.theory-table {
+  overflow-x: auto;
+}
+
+.theory-table table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+}
+
+.theory-table caption,
+.theory-table th,
+.theory-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.theory-table caption {
+  padding-top: 1rem;
+}
+
+.theory-table thead {
+  background: #1b3a5a;
+}
+
+.theory-table tbody tr + tr {
+  border-top: 1px solid rgba(0, 212, 255, 0.16);
+}
+
+.theory-table td {
+  color: var(--text-secondary);
+}
+
+.theory-table:focus-visible,
+.theory-example pre:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+.theory-practice a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 680px) {
+  .theory-flow {
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .theory-flow li + li::before {
+    content: "↓" / "";
+    right: auto;
+    bottom: calc(100% - 0.12rem);
+  }
+}

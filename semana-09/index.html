@@ -83,20 +83,74 @@
           <span class="section-number">01</span>
           <h2>Sesión Teórica</h2>
         </div>
-        <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
-        <p class="topic-intro">Fuente: Sem9DesarrolloBackend · Dr. Jaime Suasnábar Terrel</p>
-        <article class="topic-card">
+        <div class="theory-overview">
+          <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
+          <p class="theory-source">Fuente: Sem9DesarrolloBackend</p>
+          <p class="theory-lead">Una aplicación backend recibe peticiones, aplica reglas y devuelve una respuesta. El ejercicio de formularios permite seguir ese recorrido en dos entornos, PHP con Apache y JSP con Tomcat.</p>
+          <ol class="theory-flow" aria-label="Secuencia del proceso">
+            <li>Navegador</li>
+            <li>Petición HTTP</li>
+            <li>Servidor web</li>
+            <li>Procesamiento backend</li>
+            <li>Respuesta HTTP</li>
+          </ol>
+        </div>
+        <article class="theory-topic">
           <h3>Arquitectura cliente-servidor</h3>
-          <p class="topic-intro">El navegador solicita un recurso y el servidor devuelve HTML, archivos o datos. En una arquitectura multicapa, la presentación, la lógica de negocio y el acceso a datos tienen responsabilidades distintas. MVC organiza esas responsabilidades en modelo, vista y controlador.</p>
+          <p>El navegador actúa como cliente. Envía una petición con un método, una ruta, cabeceras y, cuando corresponde, un cuerpo. El servidor devuelve un código de estado, cabeceras y un cuerpo que el navegador puede mostrar como HTML o interpretar como datos.</p>
+          <p>Una aplicación multipágina (MPA) suele recibir un documento al navegar a otra página. Una aplicación de página única (SPA) puede cambiar la interfaz en el navegador y pedir datos a un backend sin volver a cargar el documento entero.</p>
+          <p>En MVC, el controlador coordina la petición, el modelo contiene datos y reglas, y la vista da forma al resultado. Esta separación ayuda a cambiar la interfaz sin mezclarla con el acceso a datos.</p>
         </article>
-        <article class="topic-card">
-          <h3>Servidores web y alojamiento</h3>
-          <p class="topic-intro">Apache HTTP Server puede servir archivos y trabajar con PHP. Apache Tomcat proporciona el contenedor que ejecuta servlets y JSP. El alojamiento compartido, un servidor dedicado y el alojamiento en la nube ofrecen distintos niveles de administración, control y escalabilidad.</p>
+        <article class="theory-topic">
+          <h3>Servidores web, alojamiento y administración</h3>
+          <p>El servidor web entrega archivos estáticos y deriva las peticiones que requieren procesamiento dinámico al entorno correspondiente. Apache HTTP Server puede trabajar con PHP. Tomcat ejecuta servlets y compila las páginas JSP a clases Java cuando corresponde.</p>
+          <p>El alojamiento compartido reparte recursos entre sitios. Un servidor dedicado reserva un equipo para un proyecto. La nube permite aprovisionar recursos según la carga. La elección también depende de quién instala actualizaciones, administra certificados y revisa registros.</p>
+          <p>Los registros de acceso muestran peticiones y códigos de estado. Los registros de error ayudan a distinguir un problema de configuración, una aplicación que falló o una ruta que no existe.</p>
         </article>
-        <article class="topic-card">
-          <h3>Ciclo de una petición y stack backend</h3>
-          <p class="topic-intro">El cliente resuelve el dominio, establece una conexión y envía una petición HTTP. El backend lee los datos, aplica sus reglas y construye la respuesta. El stack reúne el lenguaje, el entorno de ejecución, el servidor, el framework y el almacenamiento.</p>
+        <article class="theory-topic">
+          <h3>Estado y ciclo de una petición</h3>
+          <p>Al enviar un formulario, el backend verifica campos y método antes de generar la respuesta. Si el usuario vuelve a enviar otra petición, la sesión puede asociar ambas con un mismo registro del lado del servidor mediante una cookie con un identificador.</p>
+          <p>Una redirección después de procesar un POST permite volver a una pantalla consultable con GET. En el laboratorio, el procesador devuelve 405 cuando se visita directamente con un método que no admite.</p>
         </article>
+        <div class="theory-table" tabindex="0" role="region" aria-labelledby="theory-caption">
+          <table>
+            <caption id="theory-caption">PHP y JSP en el laboratorio</caption>
+            <thead>
+              <tr>
+                <th scope="col">Aspecto</th>
+                <th scope="col">PHP</th>
+                <th scope="col">JSP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Entorno</th>
+                <td>Apache con XAMPP</td>
+                <td>Tomcat y JVM</td>
+              </tr>
+              <tr>
+                <th scope="row">Ejecución</th>
+                <td>El intérprete ejecuta el código para la petición</td>
+                <td>La página se traduce y compila como servlet</td>
+              </tr>
+              <tr>
+                <th scope="row">Sesión</th>
+                <td>$_SESSION y cookie PHPSESSID</td>
+                <td>HttpSession y cookie JSESSIONID</td>
+              </tr>
+              <tr>
+                <th scope="row">Despliegue local</th>
+                <td>Directorio de documentos de Apache</td>
+                <td>Aplicación web bajo webapps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="theory-practice" aria-labelledby="theory-practice-title">
+          <h3 id="theory-practice-title">De la teoría a la práctica</h3>
+          <p>En el registro de contactos, sigue la petición desde el formulario hasta la tabla. Identifica dónde se valida la entrada, dónde queda la sesión y qué estado aparece al abrir directamente el procesador.</p>
+          <a href="#practica">Ver las prácticas y sus evidencias ↓</a>
+        </aside>
       </section>
 
       <section id="practica" class="content-section">
@@ -178,16 +232,34 @@
         </div>
         <div class="reflection-grid">
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">💡</div>
             <h3>¿Qué aprendí?</h3>
-            <p>Entendí cómo Apache y Tomcat ejecutan el código de servidor y cómo una sesión mantiene datos entre peticiones.</p>
+            <p>Aprendí a seguir una petición HTTP desde el formulario hasta la respuesta y a distinguir el trabajo del servidor web del código que procesa los datos. En el laboratorio vi que PHP se ejecuta con Apache en XAMPP, mientras que Tomcat traduce un JSP a un servlet. También entendí que una sesión permite conservar los contactos entre peticiones.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🎯</div>
             <h3>¿Cómo lo aprendí?</h3>
-            <p>Comparé las dos versiones del formulario y observé el envío, la tabla de salida y los códigos HTTP.</p>
+            <p>En la práctica individual desplegué los formularios en ambos entornos y comparé cómo recibían los datos. En la práctica grupal seguimos el recorrido del registro de contactos: ingresar datos, enviarlos por POST, guardarlos en la sesión y mostrarlos en una tabla. Las capturas y los registros de Apache sirvieron para relacionar lo que aparecía en pantalla con la respuesta HTTP.</p>
           </article>
           <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧭</div>
             <h3>¿Para qué me sirve?</h3>
-            <p>Puedo elegir el entorno de despliegue y comprobar por separado el formulario, el procesamiento y la respuesta.</p>
+            <p>Me sirve para ubicar un problema antes de tocar el código. Si el servidor responde 405, puedo revisar el método que envié. Si la ruta abre pero el contacto no aparece, puedo comprobar la validación y el uso de la sesión. Esa distinción me ayuda a depurar aplicaciones aunque cambie el lenguaje del backend.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧩</div>
+            <h3>¿Qué dificultades tuve?</h3>
+            <p>Lo más difícil fue distinguir entre abrir un formulario en el navegador y llamar a la ruta que lo procesa. Las dos acciones parecen similares desde el navegador, pero la primera usa GET y el procesador del laboratorio espera POST. También tuve que ubicar la carpeta de despliegue y la URL correspondiente en cada servidor.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🛠️</div>
+            <h3>¿Cómo las superé?</h3>
+            <p>Probé el envío desde el formulario y después abrí directamente el procesador para comparar las respuestas. Ver el 405 en Tomcat y contrastarlo con los registros de Apache me ayudó a identificar el método que llegaba al backend. La comparación de PHP y JSP en el informe me sirvió para ordenar las diferencias de despliegue y sesiones.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🚀</div>
+            <h3>¿Cómo lo aplicaré?</h3>
+            <p>En mis próximos formularios voy a documentar la ruta y el método de cada operación. Antes de cerrar una práctica, probaré un envío válido, una entrada incompleta y un acceso con el método incorrecto. Si la aplicación usa sesiones, también comprobaré que los datos se mantengan al navegar entre páginas.</p>
           </article>
         </div>
         <div class="key-takeaways">

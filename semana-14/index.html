@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Semana 14 - Microservicios en Django con Docker y Kubernetes | Angel Tocas
+    </title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../semanas-backend.css" />
+  </head>
+  <body class="week-body">
+    <!-- Navegación de Regreso -->
+    <nav class="week-nav">
+      <a href="../index.html" class="back-link">
+        <svg
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          />
+        </svg>
+        Volver al Portafolio
+      </a>
+    </nav>
+
+    <!-- Hero de la Semana -->
+    <header class="week-hero">
+      <div class="week-hero-content">
+        <div class="week-badge">
+          <span class="badge-icon">💻</span>
+          <span>Django · Docker · Kubernetes</span>
+        </div>
+        <h1 class="week-title">
+          Semana 14
+          <span class="gradient-text"
+            >Microservicios en Django con Docker y Kubernetes</span
+          >
+        </h1>
+        <p class="week-meta">
+          <span class="meta-item">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path
+                d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+              />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
+              />
+            </svg>
+            Desarrollo de Aplicaciones Web — UNCP
+          </span>
+          <span class="meta-divider">•</span>
+          <span class="meta-item">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Semana 14
+          </span>
+        </p>
+      </div>
+    </header>
+
+    <main class="week-container">
+      <section id="teoria" class="content-section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <h2>Sesión Teórica</h2>
+        </div>
+        <div class="theory-overview">
+          <p class="docente-tag">Dr. Jaime Suasnábar Terrel</p>
+          <p class="theory-source">Fuente: Sílabo IS093A · Semana 14</p>
+          <p class="theory-lead">Separar un backend en servicios permite desplegar y ampliar cada parte según su carga. En esta semana, el catálogo de productos sirve para pasar de un despliegue con Docker Compose a una arquitectura con Auth y Catálogo en Kubernetes.</p>
+          <ol class="theory-flow" aria-label="Recorrido de una petición al catálogo">
+            <li>Cliente Python</li>
+            <li>Traefik e Ingress</li>
+            <li>Django Catálogo</li>
+            <li>Validación en Auth y consulta a PostgreSQL</li>
+            <li>Respuesta JSON</li>
+          </ol>
+        </div>
+        <article class="theory-topic">
+          <h3>Diseño y límites del servicio</h3>
+          <p>Un monolito modular permite separar funcionalidades dentro de un mismo despliegue. Un microservicio tiene un contrato propio y se puede desplegar y escalar por separado. La decisión depende de los límites del negocio y del costo de operar varios procesos.</p>
+          <p>Para empezar en Django, se define qué problema resuelve el servicio, qué datos posee y qué rutas ofrece. Un catálogo puede exponer productos y gestionar su inventario, mientras Auth administra las cuentas.</p>
+        </article>
+        <article class="theory-topic">
+          <h3>Comunicación y propiedad de los datos</h3>
+          <p>El cliente consume la API mediante HTTP. Cuando Catálogo necesita confirmar el estado de una cuenta, consulta a Auth mediante su contrato. Cada servicio escribe en su propia base de datos y expone por API la información que otros necesitan.</p>
+          <p>Una llamada remota puede tardar o fallar. Un tiempo de espera acota la demora y los reintentos limitados permiten recuperarse de fallos transitorios. Conviene verificar si una operación se puede repetir sin duplicar efectos.</p>
+        </article>
+        <article class="theory-topic">
+          <h3>De Docker Compose a Kubernetes</h3>
+          <p>Una imagen reúne la aplicación y sus dependencias. Compose permite ejecutar localmente Django, PostgreSQL, redes y volúmenes. Un volumen conserva los datos entre recreaciones del contenedor.</p>
+          <p>En Kubernetes, un Deployment administra las réplicas de Django, un Service da una dirección estable a los pods y un Ingress define cómo llegan las solicitudes externas. Una base de datos puede usar un StatefulSet y un volumen persistente.</p>
+        </article>
+        <article class="theory-topic">
+          <h3>Protección, monitoreo y escalado</h3>
+          <p>Las redes internas y las políticas de red limitan qué componentes pueden alcanzar cada base de datos. El servicio verifica credenciales y permisos al atender solicitudes, y recibe la configuración sensible fuera de la imagen.</p>
+          <p>Readiness indica si una réplica puede recibir tráfico y liveness comprueba si su proceso sigue vivo. Los logs con un identificador común ayudan a seguir una petición entre servicios. Las tasas de error y la latencia permiten evaluar si el escalado mejora la atención.</p>
+        </article>
+        <div class="theory-table" tabindex="0" role="region" aria-labelledby="theory-caption">
+          <table>
+            <caption id="theory-caption">Comprobaciones durante un despliegue</caption>
+            <thead>
+              <tr><th scope="col">Comprobación</th><th scope="col">Qué indica</th><th scope="col">Efecto esperado</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Readiness</th><td>El pod está listo para atender consultas.</td><td>Las réplicas indisponibles salen del balanceo.</td></tr>
+              <tr><th scope="row">Liveness</th><td>El proceso sigue respondiendo.</td><td>Kubernetes puede reiniciar un contenedor que falla repetidamente.</td></tr>
+              <tr><th scope="row">Escalado</th><td>Más réplicas pasan readiness.</td><td>El Service distribuye tráfico entre las réplicas listas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="theory-practice" aria-labelledby="theory-practice-title">
+          <h3 id="theory-practice-title">De la teoría a la práctica</h3>
+          <p>En la primera clase, dos réplicas comparten el almacenamiento del catálogo. En la segunda, Catálogo y Auth tienen bases separadas y se comunican por HTTP.</p>
+          <a href="#practica">Ver las prácticas y sus evidencias ↓</a>
+        </aside>
+      </section>
+
+      <section id="practica" class="content-section">
+        <div class="section-header">
+          <span class="section-number">02</span>
+          <h2>Sesión Práctica</h2>
+        </div>
+        <p class="docente-tag">Mg. Miguel Aguilar Coronación</p>
+        <article class="topic-card">
+          <h3>Clase 01 · Contenerización de una API de productos</h3>
+          <p class="topic-intro">Implementé una API CRUD con Django REST Framework. El modelo registra nombre, precio, stock y categoría. Empecé con SQLite para la comprobación local y usé PostgreSQL en Compose. La imagen multietapa ejecuta Gunicorn con un usuario sin privilegios. PostgreSQL queda en una red interna y conserva los datos en el volumen pgdata.</p>
+          <p class="topic-intro">La colección de Postman completó 8 solicitudes y 14 verificaciones. Probé el rechazo de precios y cantidades negativas. Dos réplicas consultaron el mismo producto. Al detener PostgreSQL, la comprobación de salud devolvió 503 y al reiniciarlo volvió a 200, con el producto todavía disponible.</p>
+          <ul class="practice-resources">
+            <li><a href="https://github.com/taangel687-netizen/SEM14-AGUILAR-C1">Repositorio de la práctica</a></li>
+          </ul>
+          <div class="evidence-grid">
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-01-captura-01.png" aria-label="Ampliar captura: Construcción multietapa y usuario de ejecución">
+                <img src="../assets/semana14/clase-01-captura-01.png" alt="Construcción multietapa y usuario de ejecución" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Construcción multietapa y usuario de ejecución</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-01-captura-02.png" aria-label="Ampliar captura: Configuración de servicios, redes y volumen">
+                <img src="../assets/semana14/clase-01-captura-02.png" alt="Configuración de servicios, redes y volumen" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Configuración de servicios, redes y volumen</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-01-captura-03.png" aria-label="Ampliar captura: Pruebas HTTP ejecutadas con Postman CLI">
+                <img src="../assets/semana14/clase-01-captura-03.png" alt="Pruebas HTTP ejecutadas con Postman CLI" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Pruebas HTTP ejecutadas con Postman CLI</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-01-captura-04.png" aria-label="Ampliar captura: Dos réplicas consultan el mismo producto">
+                <img src="../assets/semana14/clase-01-captura-04.png" alt="Dos réplicas consultan el mismo producto" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Dos réplicas consultan el mismo producto</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-01-captura-05.png" aria-label="Ampliar captura: Muestra de CPU y memoria con carga ligera">
+                <img src="../assets/semana14/clase-01-captura-05.png" alt="Muestra de CPU y memoria con carga ligera" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Muestra de CPU y memoria con carga ligera</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-01-captura-06.png" aria-label="Ampliar captura: Fallo de PostgreSQL y recuperación del catálogo">
+                <img src="../assets/semana14/clase-01-captura-06.png" alt="Fallo de PostgreSQL y recuperación del catálogo" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Fallo de PostgreSQL y recuperación del catálogo</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="topic-card">
+          <h3>Clase 02 · Microservicios Auth y Catálogo en k3s</h3>
+          <p class="topic-intro">Separé Auth y Catálogo en dos servicios Django con bases PostgreSQL independientes. Un cliente Python obtiene un JWT y consulta el catálogo mediante Traefik. Catálogo valida el token y confirma la cuenta activa con Auth. En k3s, las políticas de red restringen el acceso de cada servicio a su base.</p>
+          <p class="topic-intro">El informe registra respuestas 401 sin token, 200 con un token válido y 429 al alcanzar el límite de login. Catálogo pasó de una a tres réplicas y las 100 consultas durante el cambio devolvieron 200. También comprobé la correlación de logs, las métricas y la respuesta 503 cuando Auth siguió indisponible después de los reintentos.</p>
+          <ul class="practice-resources">
+            <li><a href="https://github.com/taangel687-netizen/SEMANA14-C2-TOCAS">Repositorio de la práctica</a></li>
+          </ul>
+          <div class="evidence-grid">
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-02-captura-01.png" aria-label="Ampliar captura: Docker Compose y bases aisladas">
+                <img src="../assets/semana14/clase-02-captura-01.png" alt="Docker Compose y bases aisladas" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Docker Compose y bases aisladas</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-02-captura-02.png" aria-label="Ampliar captura: Fallo controlado y diferencia entre health y live">
+                <img src="../assets/semana14/clase-02-captura-02.png" alt="Fallo controlado y diferencia entre health y live" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Fallo controlado y diferencia entre health y live</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-02-captura-03.png" aria-label="Ampliar captura: Pods, Services e Ingress en k3s">
+                <img src="../assets/semana14/clase-02-captura-03.png" alt="Pods, Services e Ingress en k3s" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Pods, Services e Ingress en k3s</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-02-captura-04.png" aria-label="Ampliar captura: Escalado de Catálogo y solicitudes concurrentes">
+                <img src="../assets/semana14/clase-02-captura-04.png" alt="Escalado de Catálogo y solicitudes concurrentes" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Escalado de Catálogo y solicitudes concurrentes</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-02-captura-05.png" aria-label="Ampliar captura: Trazas correlacionadas y métricas">
+                <img src="../assets/semana14/clase-02-captura-05.png" alt="Trazas correlacionadas y métricas" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Trazas correlacionadas y métricas</figcaption>
+            </figure>
+            <figure class="evidence-card">
+              <a href="../assets/semana14/clase-02-captura-06.png" aria-label="Ampliar captura: Reintentos durante la indisponibilidad de Auth">
+                <img src="../assets/semana14/clase-02-captura-06.png" alt="Reintentos durante la indisponibilidad de Auth" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>Reintentos durante la indisponibilidad de Auth</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section id="reflexion" class="content-section">
+        <div class="section-header">
+          <span class="section-number">03</span>
+          <h2>Reflexión Metacognitiva</h2>
+        </div>
+        <div class="reflection-grid">
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">💡</div>
+            <h3>¿Qué aprendí?</h3>
+            <p>Aprendí a distinguir entre empaquetar un backend en un contenedor, replicarlo y dividirlo en servicios. En la primera práctica, dos réplicas atendían el mismo catálogo. En la segunda, Auth y Catálogo tenían responsabilidades y bases separadas y pude escalar solo Catálogo.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🎯</div>
+            <h3>¿Cómo lo aprendí?</h3>
+            <p>Primero validé el CRUD y el estado de salud con Docker Compose. Luego consumí el catálogo con un cliente Python, revisé los recursos en k3s y comparé el estado de los pods y las respuestas HTTP mientras aumentaba las réplicas.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧭</div>
+            <h3>¿Para qué me sirve?</h3>
+            <p>Me sirve para diagnosticar por qué una API dejó de responder correctamente. Puedo revisar si el proceso sigue vivo, si está listo para recibir solicitudes y si una dependencia está disponible. Con el mismo identificador puedo seguir una petición en los logs de los dos servicios.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🧩</div>
+            <h3>¿Qué dificultades tuve?</h3>
+            <p>Lo más difícil fue interpretar el estado de una réplica cuando su proceso estaba activo pero la base de datos o Auth no respondían. También tuve que comprobar que una réplica nueva pudiera atender tráfico durante el escalado.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🛠️</div>
+            <h3>¿Cómo las superé?</h3>
+            <p>Simulé la caída de PostgreSQL y comparé las respuestas de health y live. Después revisé la recuperación de los datos y comprobé el tráfico durante el escalado. Al interrumpir Auth, usé el identificador de petición para reconocer el intento inicial y sus dos reintentos.</p>
+          </article>
+          <article class="reflection-card">
+            <div class="reflection-icon" aria-hidden="true">🚀</div>
+            <h3>¿Cómo lo aplicaré?</h3>
+            <p>En un próximo despliegue definiré desde el inicio qué depende de cada servicio, qué verifica su endpoint de salud y cómo rastrear las solicitudes. Antes de aumentar réplicas, mediré latencia y errores y repetiré las pruebas con una dependencia caída.</p>
+          </article>
+        </div>
+        <div class="key-takeaways">
+          <h4>Conceptos clave</h4>
+          <div class="takeaways-list">
+            <span class="takeaway-tag">Docker Compose</span>
+            <span class="takeaway-tag">PostgreSQL</span>
+            <span class="takeaway-tag">Kubernetes</span>
+            <span class="takeaway-tag">Ingress</span>
+            <span class="takeaway-tag">JWT</span>
+            <span class="takeaway-tag">Readiness</span>
+            <span class="takeaway-tag">Escalado</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="retroalimentacion" class="content-section">
+        <div class="section-header">
+          <span class="section-number">04</span>
+          <h2>Retroalimentación</h2>
+        </div>
+        <article class="theory-topic">
+          <h3>Balance de las dos prácticas</h3>
+          <p>El CRUD y las pruebas de recuperación de la primera clase mostraron que ambas réplicas podían trabajar con los mismos datos. En la segunda, las pruebas verificaron que Catálogo podía escalar por separado y que el sistema reportaba con claridad los fallos de sus dependencias.</p>
+        </article>
+        <article class="theory-topic">
+          <h3>Qué revisaría en el siguiente despliegue</h3>
+          <p>Repetiría la prueba de escalado con carga sostenida y compararía latencia y errores entre una y tres réplicas. Para un despliegue público, revisaría TLS y la gestión de secretos. Las mediciones y configuraciones del informe corresponden al laboratorio local.</p>
+        </article>
+      </section>
+
+      <nav class="week-pagination" aria-label="Navegación entre semanas">
+        <a href="../semana-13/index.html">← Semana 13</a>
+      </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="week-footer">
+      <div class="week-footer-content">
+        <p>Semana 14 - Microservicios en Django con Docker y Kubernetes</p>
+        <a href="../index.html" class="footer-link">← Regresar al Portafolio</a>
+      </div>
+    </footer>
+  </body>
+</html>
